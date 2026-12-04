@@ -3,6 +3,7 @@ package com.enterprise.tasktracker.config;
 import com.enterprise.tasktracker.security.CustomUserDetailsService;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -16,6 +17,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Slf4j
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -51,6 +53,7 @@ public class SecurityConfig {
                 .httpBasic(httpBasic -> {
                 }).exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
+                            log.warn("Autenticación fallida en {}: {}", request.getRequestURI(), authException.getMessage());
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             response.setContentType("application/json");
                             response.getWriter().write(
@@ -62,6 +65,7 @@ public class SecurityConfig {
                             );
                         })
                         .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            log.warn("Acceso denegado en {}: {}", request.getRequestURI(), accessDeniedException.getMessage());
                             response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                             response.setContentType("application/json");
                             response.getWriter().write(
