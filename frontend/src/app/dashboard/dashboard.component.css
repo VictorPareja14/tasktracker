@@ -102,7 +102,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 16px 20px;
   background: white;
   padding: 16px 20px;
@@ -115,6 +114,7 @@
 .filters-row .search-box {
   flex: 1 1 240px;
   min-width: 180px;
+  padding-right: 20px;
 }
 
 .filters-row .search-box input {
@@ -138,6 +138,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-left: auto;
 }
 
 .filters-row .filter-buttons .btn {
@@ -348,15 +349,18 @@
   .dashboard-container {
     padding: 20px 24px;
   }
+
   .filters-row {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
   }
+
   .filters-row .search-box {
     max-width: 100%;
     flex: 1 1 auto;
   }
+
   .filters-row .filter-buttons {
     justify-content: center;
   }
@@ -366,37 +370,46 @@
   .dashboard-container {
     padding: 16px;
   }
+
   .dashboard-header {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
   }
+
   .header-actions {
     flex-direction: column;
     align-items: stretch;
   }
+
   .header-actions .btn {
     width: 100%;
     text-align: center;
   }
+
   .task-card {
     padding: 16px;
   }
+
   .task-card-header {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
+
   .task-card-actions {
     flex-direction: column;
     align-items: stretch;
   }
+
   .status-selector {
     justify-content: center;
   }
+
   .action-buttons {
     justify-content: center;
   }
+
   .summary-cards {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -407,13 +420,16 @@
   .summary-cards {
     grid-template-columns: 1fr;
   }
+
   .filters-row .filter-buttons {
     gap: 6px;
   }
+
   .filters-row .filter-buttons .btn {
     padding: 6px 14px;
     font-size: 12px;
   }
+
   .btn-status {
     padding: 4px 10px;
     font-size: 11px;

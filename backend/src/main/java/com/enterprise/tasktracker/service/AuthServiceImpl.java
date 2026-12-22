@@ -5,6 +5,8 @@ import com.enterprise.tasktracker.dto.LoginResponse;
 import com.enterprise.tasktracker.dto.UserRegisterRequest;
 import com.enterprise.tasktracker.dto.UserResponse;
 import com.enterprise.tasktracker.enums.UserRole;
+import com.enterprise.tasktracker.exception.EmailAlreadyExistsException;
+import com.enterprise.tasktracker.exception.UserAlreadyExistsException;
 import com.enterprise.tasktracker.mapper.UserMapper;
 import com.enterprise.tasktracker.model.UserEntity;
 import com.enterprise.tasktracker.repository.UserRepository;
@@ -30,24 +32,28 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponse register(UserRegisterRequest request) {
 
-        Optional<UserEntity> existingUser = userRepository.findByUsername(request.getUsername());
+        String username = request.getUsername().trim().toLowerCase();
+        String email = request.getEmail().trim().toLowerCase();
+
+        Optional<UserEntity> existingUser = userRepository.findByUsername(username);
 
         // 2. Si existe, lanzar excepción (con mensaje claro)
         if (existingUser.isPresent()) {
-            throw new RuntimeException("El nombre de usuario '" + request.getUsername() + "' ya está en uso");
+            throw new UserAlreadyExistsException("El nombre de usuario '" + username + "' ya está en uso");
         }
-        Optional<UserEntity> existingEmail = userRepository.findByEmail(request.getEmail());
+        Optional<UserEntity> existingEmail = userRepository.findByEmail(email);
 
         if (existingEmail.isPresent()) {
-            throw new RuntimeException("El email de usuario '" + request.getUsername() + "' ya está en uso");
+            throw new EmailAlreadyExistsException("El email de usuario '" + email + "' ya está en uso");
         }
         String encodedPassword = passwordEncoder.encode(request.getPassword());
 
         UserEntity newUser = userMapper.toEntity(request);
 
         newUser.setPassword(encodedPassword);
-
         newUser.setRole(UserRole.USER);
+        newUser.setUsername(username);
+        newUser.setEmail(email);
 
         UserEntity savedUser = userRepository.save(newUser);
 
